@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bytesToClearStall, runway } from "./buffer";
+import { bytesToClearStall, headroomSeconds, runway } from "./buffer";
 
 describe("buffer runway", () => {
   it("uses whole seconds and marks a short buffer stalled", () => {
@@ -42,5 +42,10 @@ describe("buffer runway", () => {
       need: 0n,
       stalled: false,
     });
+  });
+
+  it("headroom is 2s at 5s runway over a 3s floor", () => {
+    expect(headroomSeconds(5_000n, 1_000n, 3)).toEqual({ ok: true, headroom: 2n });
+    expect(headroomSeconds(2_000n, 1_000n, 3)).toEqual({ ok: true, headroom: 0n });
   });
 });
