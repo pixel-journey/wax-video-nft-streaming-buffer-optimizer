@@ -11,3 +11,19 @@ export function runway(bufferedBytes: bigint, bytesPerSecond: bigint, floorSec: 
   const seconds = bufferedBytes / bytesPerSecond;
   return { ok: true, seconds, stalled: seconds < BigInt(floorSec) };
 }
+
+/**
+ * Extra buffered bytes needed so whole-second runway is at least floorSec.
+ * Zero when already clear of the stall floor. Not a player.
+ */
+export function bytesToClearStall(
+  bufferedBytes: bigint,
+  bytesPerSecond: bigint,
+  floorSec: number
+): { ok: false; reason: string } | { ok: true; need: bigint; stalled: boolean } {
+  const row = runway(bufferedBytes, bytesPerSecond, floorSec);
+  if (!row.ok) return row;
+  const target = BigInt(floorSec) * bytesPerSecond;
+  const need = bufferedBytes >= target ? 0n : target - bufferedBytes;
+  return { ok: true, need, stalled: row.stalled };
+}
