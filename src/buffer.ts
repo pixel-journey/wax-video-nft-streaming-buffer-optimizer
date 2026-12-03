@@ -27,3 +27,16 @@ export function bytesToClearStall(
   const need = bufferedBytes >= target ? 0n : target - bufferedBytes;
   return { ok: true, need, stalled: row.stalled };
 }
+
+/** Whole seconds above the stall floor (0 when stalled or on the floor). */
+export function headroomSeconds(
+  bufferedBytes: bigint,
+  bytesPerSecond: bigint,
+  floorSec: number
+): { ok: false; reason: string } | { ok: true; headroom: bigint } {
+  const row = runway(bufferedBytes, bytesPerSecond, floorSec);
+  if (!row.ok) return row;
+  const floor = BigInt(floorSec);
+  const headroom = row.seconds > floor ? row.seconds - floor : 0n;
+  return { ok: true, headroom };
+}
