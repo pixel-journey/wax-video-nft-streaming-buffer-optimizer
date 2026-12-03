@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { runway } from "./buffer";
+import { bytesToClearStall, runway } from "./buffer";
 
 describe("buffer runway", () => {
   it("uses whole seconds and marks a short buffer stalled", () => {
@@ -29,5 +29,18 @@ describe("buffer runway", () => {
     });
     expect(runway(100n, 1_000n, 61).ok).toBe(false);
     expect(runway(-1n, 1_000n, 1).ok).toBe(false);
+  });
+
+  it("needs 1000 more bytes to clear a 3s floor from 2s", () => {
+    expect(bytesToClearStall(2_000n, 1_000n, 3)).toEqual({
+      ok: true,
+      need: 1_000n,
+      stalled: true,
+    });
+    expect(bytesToClearStall(3_000n, 1_000n, 3)).toEqual({
+      ok: true,
+      need: 0n,
+      stalled: false,
+    });
   });
 });
