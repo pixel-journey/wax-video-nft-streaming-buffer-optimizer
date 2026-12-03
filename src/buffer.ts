@@ -40,3 +40,14 @@ export function headroomSeconds(
   const headroom = row.seconds > floor ? row.seconds - floor : 0n;
   return { ok: true, headroom };
 }
+
+/** True when whole-second runway is strictly below the floor. */
+export function isStalled(
+  bufferedBytes: bigint,
+  bytesPerSecond: bigint,
+  floorSec: number
+): { ok: false; reason: string } | { ok: true; stalled: boolean } {
+  const row = runway(bufferedBytes, bytesPerSecond, floorSec);
+  if (!row.ok) return row;
+  return { ok: true, stalled: row.stalled };
+}
