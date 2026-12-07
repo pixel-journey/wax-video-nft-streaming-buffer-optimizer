@@ -95,3 +95,14 @@ export function isZeroRunway(
   if (!row.ok) return row;
   return { ok: true, zero: row.seconds === 0n };
 }
+
+/** True when whole-second runway is strictly above the floor. */
+export function isAboveFloor(
+  bufferedBytes: bigint,
+  bytesPerSecond: bigint,
+  floorSec: number
+): { ok: false; reason: string } | { ok: true; above: boolean } {
+  const row = hasHeadroom(bufferedBytes, bytesPerSecond, floorSec);
+  if (!row.ok) return row;
+  return { ok: true, above: row.headroom };
+}
