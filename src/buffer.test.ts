@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bytesToClearStall, headroomSeconds, isStalled, runway } from "./buffer";
+import { bytesToClearStall, headroomSeconds, isHealthy, isStalled, runway } from "./buffer";
 
 describe("buffer runway", () => {
   it("uses whole seconds and marks a short buffer stalled", () => {
@@ -19,7 +19,9 @@ describe("buffer runway", () => {
       stalled: true,
     });
     expect(isStalled(2_000n, 1_000n, 3)).toEqual({ ok: true, stalled: true });
+    expect(isHealthy(2_000n, 1_000n, 3)).toEqual({ ok: true, healthy: false });
     expect(isStalled(3_000n, 1_000n, 3)).toEqual({ ok: true, stalled: false });
+    expect(isHealthy(3_000n, 1_000n, 3)).toEqual({ ok: true, healthy: true });
     expect(runway(1n, 0n, 1).ok).toBe(false);
   });
 
