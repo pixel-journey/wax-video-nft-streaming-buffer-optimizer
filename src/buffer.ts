@@ -51,3 +51,14 @@ export function isStalled(
   if (!row.ok) return row;
   return { ok: true, stalled: row.stalled };
 }
+
+/** True when whole-second runway is at or above the floor. */
+export function isHealthy(
+  bufferedBytes: bigint,
+  bytesPerSecond: bigint,
+  floorSec: number
+): { ok: false; reason: string } | { ok: true; healthy: boolean } {
+  const row = isStalled(bufferedBytes, bytesPerSecond, floorSec);
+  if (!row.ok) return row;
+  return { ok: true, healthy: !row.stalled };
+}
