@@ -62,3 +62,14 @@ export function isHealthy(
   if (!row.ok) return row;
   return { ok: true, healthy: !row.stalled };
 }
+
+/** True only on the inclusive boundary: whole seconds === floorSec. */
+export function isExactFloor(
+  bufferedBytes: bigint,
+  bytesPerSecond: bigint,
+  floorSec: number
+): { ok: false; reason: string } | { ok: true; exact: boolean } {
+  const row = runway(bufferedBytes, bytesPerSecond, floorSec);
+  if (!row.ok) return row;
+  return { ok: true, exact: row.seconds === BigInt(floorSec) };
+}
