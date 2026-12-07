@@ -84,3 +84,14 @@ export function hasHeadroom(
   if (!row.ok) return row;
   return { ok: true, headroom: row.headroom > 0n };
 }
+
+/** True when whole-second runway is zero. */
+export function isZeroRunway(
+  bufferedBytes: bigint,
+  bytesPerSecond: bigint,
+  floorSec: number
+): { ok: false; reason: string } | { ok: true; zero: boolean } {
+  const row = runway(bufferedBytes, bytesPerSecond, floorSec);
+  if (!row.ok) return row;
+  return { ok: true, zero: row.seconds === 0n };
+}
