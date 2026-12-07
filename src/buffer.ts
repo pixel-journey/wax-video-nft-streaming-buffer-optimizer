@@ -73,3 +73,14 @@ export function isExactFloor(
   if (!row.ok) return row;
   return { ok: true, exact: row.seconds === BigInt(floorSec) };
 }
+
+/** True when headroom is strictly positive (above the floor). */
+export function hasHeadroom(
+  bufferedBytes: bigint,
+  bytesPerSecond: bigint,
+  floorSec: number
+): { ok: false; reason: string } | { ok: true; headroom: boolean } {
+  const row = headroomSeconds(bufferedBytes, bytesPerSecond, floorSec);
+  if (!row.ok) return row;
+  return { ok: true, headroom: row.headroom > 0n };
+}
