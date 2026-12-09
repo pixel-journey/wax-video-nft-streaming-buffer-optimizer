@@ -106,3 +106,14 @@ export function isAboveFloor(
   if (!row.ok) return row;
   return { ok: true, above: row.headroom };
 }
+
+/** True when no extra bytes are needed to clear the stall floor. Not a player. */
+export function isCleared(
+  bufferedBytes: bigint,
+  bytesPerSecond: bigint,
+  floorSec: number
+): { ok: false; reason: string } | { ok: true; cleared: boolean } {
+  const row = bytesToClearStall(bufferedBytes, bytesPerSecond, floorSec);
+  if (!row.ok) return row;
+  return { ok: true, cleared: row.need === 0n };
+}
