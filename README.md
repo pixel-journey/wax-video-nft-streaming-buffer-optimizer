@@ -49,6 +49,8 @@ npm run dev
 - Does not read AtomicAssets `video` fields or race gateways
 - Floor is a teaching threshold, not a product UX recommendation
 
+`2999` bytes at `1000` per second is one whole second short of a floor of `3`, and only `1` byte short. [SECONDS-SHORT-IS-NOT-BYTES.md](SECONDS-SHORT-IS-NOT-BYTES.md).
+
 ## Related
 
 - [px-token-dust-truncation-visualizer](https://github.com/pixel-journey/px-token-dust-truncation-visualizer) — same floor idea on amounts

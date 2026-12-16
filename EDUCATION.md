@@ -57,6 +57,10 @@ npm test
 
 ---
 
+## One second short, one byte short
+
+`2999` bytes at `1000` per second is `2` whole seconds. A floor of `3` still needs only `1` byte. An empty buffer with floor `0` is not stalled. [SECONDS-SHORT-IS-NOT-BYTES.md](SECONDS-SHORT-IS-NOT-BYTES.md).
+
 ## Masterclass
 
 NFT video UIs often show a buffer bar. This lab only answers: given these integers, how many whole seconds remain and is that under the floor? It never fetches media or reads an AtomicAssets asset.
